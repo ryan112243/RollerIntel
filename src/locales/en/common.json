@@ -1,0 +1,152 @@
+{
+  "brand": "RollerIntel",
+  "tagline": "RollerCoin league power analytics",
+  "nav": {
+    "calculator": "Calculator",
+    "coins": "Coins to Mine",
+    "leaguePower": "League Power",
+    "about": "About",
+    "tip": "Tip Me"
+  },
+  "language": "Language",
+  "common": {
+    "communitySignal": "Crowdsourcing Intelligence",
+    "copy": "Copy address",
+    "copied": "Copied",
+    "dailyEstimate": "Daily estimate",
+    "networkPower": "Network power",
+    "personalPower": "Personal power",
+    "league": "League",
+    "nextLeague": "Next league",
+    "notAvailable": "Not available",
+    "learnMore": "Learn more"
+  },
+  "calculator": {
+    "eyebrow": "League intelligence powered by community reports",
+    "title": "Estimate your daily mining edge",
+    "description": "Select your current league, enter your power and the league network power, then compare rewards and upgrade value instantly.",
+    "formTitle": "Reward calculator",
+    "leagueLabel": "Current league",
+    "userPower": "Your power",
+    "networkPower": "Network power",
+    "networkPowerHint": "Each coin has its own network power. You can fine-tune inputs (defaults can come from admin or crowdsourced averages).",
+    "coin": "Coin",
+    "blockReward": "Block reward",
+    "blockTime": "Block time",
+    "coinPrice": "Price (USD)",
+    "showAdvanced": "Edit reward/time",
+    "hideAdvanced": "Hide reward/time",
+    "submit": "Run calculation",
+    "helper": "Submitting the form updates the assumptions used on Coins to Mine.",
+    "resultsTitle": "Estimated earnings",
+    "perBlock": "Per block",
+    "perHour": "Per hour",
+    "perDay": "Per day",
+    "perWeek": "Per week",
+    "perMonth": "Per month (30d)",
+    "share": "Share (%)",
+    "usdPerDay": "USD/day",
+    "usdPerMonth": "USD/month",
+    "bestChoice": "Best coin to mine now",
+    "gameToken": "In-game token (no direct cash-out value)",
+    "totalDailyUsd": "Total daily USD",
+    "totalMonthlyUsd": "Total monthly USD",
+    "upgradeTitle": "Upgrade comparison (next league)",
+    "delta": "Delta",
+    "deltaHint": "Uses the next league baseline for both network power and block rewards.",
+    "topCoin": "Top earning coin",
+    "coinCount": "Mineable coins",
+    "rewardIndex": "Reward index",
+    "compareTitle": "Upgrade profit delta",
+    "compareDescription": "The comparison automatically uses the baseline power of the next league.",
+    "topTier": "Diamond III is the top league, so upgrade comparison is hidden.",
+    "supabasePending": "Submitting the calculation reports your inputs to Supabase as a crowdsourced power sample.",
+    "reportSaving": "Sending this calculation to Supabase…",
+    "reportSuccess": "Reported to Supabase (power_reports). Thanks for contributing!",
+    "reportError": "Supabase report failed. Please ensure the power_reports table and RLS policies are created in Supabase.",
+    "status": {
+      "good": "Green light: upgrade looks promising",
+      "caution": "Yellow light: margin is tight, monitor first",
+      "wait": "Red light: upgrade may reduce efficiency",
+      "none": "Top tier"
+    }
+  },
+  "coins": {
+    "title": "Daily estimated rewards by coin",
+    "description": "Coins are ranked from highest to lowest daily estimate using the current league and power assumptions.",
+    "usingAssumption": "Current calculation assumptions",
+    "adjustHint": "Go back to Calculator if you want to change the inputs.",
+    "dailyReward": "Daily reward",
+    "blockReward": "Block reward",
+    "share": "Your share",
+    "monthly30": "Monthly (30d)",
+    "daysToWithdraw": "Days to withdraw",
+    "notWithdrawable": "Not withdrawable"
+  },
+  "leaguePower": {
+    "title": "League power distribution",
+    "description": "Community baselines are shown first and can later be refined with Supabase report data.",
+    "chartTitle": "League power baseline",
+    "selectLeague": "Select league",
+    "noData": "No reports yet. Submit the first one from the Calculator page!",
+    "sampleSize": "Samples",
+    "totalPower": "Total power",
+    "gameCurrencies": "Game currencies",
+    "cryptoCurrencies": "Crypto currencies",
+    "activeUsers": "Active users",
+    "share": "Share",
+    "power": "Power",
+    "perBlock": "Per block",
+    "blockTime": "Block time",
+    "summaryTitle": "Distribution highlights",
+    "summary": [
+      "Bronze to Silver grows steadily and is useful for early-game benchmarking.",
+      "Gold and Platinum form the most competitive mid-to-high tier zone.",
+      "Diamond offers higher rewards, but the power pressure also climbs sharply."
+    ]
+  },
+  "about": {
+    "title": "About RollerIntel",
+    "description": "A crowdsourcing analytics project for RollerCoin players that makes league power and reward decisions easier to read.",
+    "logicTitle": "How It Works",
+    "logicIntro": "RollerIntel combines user inputs, league reward constants, per-coin network power, and USD pricing rules into comparable reward estimates.",
+    "logicSections": [
+      {
+        "title": "1. Per-coin network power",
+        "body": "Each coin has its own network power. The system no longer uses a single shared league power model for every coin."
+      },
+      {
+        "title": "2. Reward formula",
+        "body": "Per-block reward = user power / coin network power × block reward. The app then converts it into hourly, daily, weekly, and 30-day monthly estimates."
+      },
+      {
+        "title": "3. USD rules",
+        "body": "RLT defaults to 1 USD. RST and HMT are treated as in-game tokens and always count as 0 USD in rankings and cash value calculations."
+      },
+      {
+        "title": "4. Crowdsourced reports",
+        "body": "When you submit a calculation, RollerIntel saves your power assumptions and estimate payload to Supabase power_reports for future analytics."
+      },
+      {
+        "title": "5. Ranking and upgrade comparison",
+        "body": "Coins to Mine ranks by Daily USD, while Calculator compares your current league against the next league using the same network assumptions."
+      }
+    ],
+    "items": [
+      "It combines static league reward constants with community-submitted power data.",
+      "The site is multilingual, fully responsive, and built for quick sharing across devices.",
+      "Supabase PostgreSQL is the required database and Vercel is the target hosting platform.",
+      "All reward numbers are estimates and should be treated as decision support, not guarantees."
+    ],
+    "contactTitle": "Contact",
+    "contactValue": "yutze0314.1@gmail.com"
+  },
+  "tip": {
+    "title": "Tip Me",
+    "description": "If RollerIntel is useful for you, feel free to support the project with your preferred crypto network.",
+    "selectChain": "Select network",
+    "walletAddress": "Wallet address",
+    "scan": "Scan QR Code",
+    "networkNote": "Double-check the chain and address before sending."
+  }
+}

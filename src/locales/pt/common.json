@@ -1,0 +1,152 @@
+{
+  "brand": "RollerIntel",
+  "tagline": "Analise de poder de liga do RollerCoin",
+  "nav": {
+    "calculator": "Calculator",
+    "coins": "Coins to Mine",
+    "leaguePower": "League Power",
+    "about": "About",
+    "tip": "Tip Me"
+  },
+  "language": "Idioma",
+  "common": {
+    "communitySignal": "Crowdsourcing Intelligence",
+    "copy": "Copiar endereco",
+    "copied": "Copiado",
+    "dailyEstimate": "Estimativa diaria",
+    "networkPower": "Poder total",
+    "personalPower": "Poder pessoal",
+    "league": "Liga",
+    "nextLeague": "Proxima liga",
+    "notAvailable": "Indisponivel",
+    "learnMore": "Saiba mais"
+  },
+  "calculator": {
+    "eyebrow": "Inteligencia de liga guiada pela comunidade",
+    "title": "Estime sua vantagem diaria de mineracao",
+    "description": "Selecione sua liga atual, informe seu poder e o poder total da liga para comparar recompensas e upgrades.",
+    "formTitle": "Calculadora de recompensas",
+    "leagueLabel": "Liga atual",
+    "userPower": "Seu poder",
+    "networkPower": "Poder de rede",
+    "networkPowerHint": "Cada moeda tem seu proprio poder de rede. Voce pode ajustar os valores (padroes podem vir do admin ou de medias colaborativas).",
+    "coin": "Moeda",
+    "blockReward": "Recompensa por bloco",
+    "blockTime": "Tempo por bloco",
+    "coinPrice": "Preco (USD)",
+    "showAdvanced": "Editar recompensa/tempo",
+    "hideAdvanced": "Ocultar recompensa/tempo",
+    "submit": "Calcular",
+    "helper": "Enviar o formulario atualiza os valores usados em Coins to Mine.",
+    "resultsTitle": "Ganhos estimados",
+    "perBlock": "Por bloco",
+    "perHour": "Por hora",
+    "perDay": "Por dia",
+    "perWeek": "Por semana",
+    "perMonth": "Por mes (30d)",
+    "share": "Share (%)",
+    "usdPerDay": "USD/dia",
+    "usdPerMonth": "USD/mes",
+    "bestChoice": "Melhor recomendacao agora",
+    "gameToken": "Token do jogo (sem valor direto)",
+    "totalDailyUsd": "USD total diario",
+    "totalMonthlyUsd": "USD total mensal",
+    "upgradeTitle": "Comparacao de upgrade (proxima liga)",
+    "delta": "Delta",
+    "deltaHint": "Usa o baseline da proxima liga tanto para network power quanto para block reward.",
+    "topCoin": "Moeda com melhor retorno",
+    "coinCount": "Moedas mineraveis",
+    "rewardIndex": "Indice de recompensa",
+    "compareTitle": "Delta de lucro do upgrade",
+    "compareDescription": "A comparacao usa automaticamente o poder base da proxima liga.",
+    "topTier": "Diamond III e a liga maxima e oculta a comparacao.",
+    "supabasePending": "Ao calcular, seus dados sao enviados ao Supabase como amostra colaborativa de poder.",
+    "reportSaving": "Enviando este calculo para o Supabase…",
+    "reportSuccess": "Enviado para o Supabase (power_reports). Obrigado por contribuir!",
+    "reportError": "Falha ao enviar para o Supabase. Verifique se a tabela power_reports e as politicas RLS foram criadas no Supabase.",
+    "status": {
+      "good": "Sinal verde: o upgrade parece promissor",
+      "caution": "Sinal amarelo: margem apertada, melhor observar",
+      "wait": "Sinal vermelho: o upgrade pode reduzir a eficiencia",
+      "none": "Liga maxima"
+    }
+  },
+  "coins": {
+    "title": "Recompensas diarias por moeda",
+    "description": "As moedas sao ordenadas da maior para a menor estimativa diaria com base na liga e nos dados atuais.",
+    "usingAssumption": "Premissas atuais",
+    "adjustHint": "Volte para Calculator se quiser alterar os dados.",
+    "dailyReward": "Recompensa diaria",
+    "blockReward": "Recompensa por bloco",
+    "share": "Seu share",
+    "monthly30": "Mensal (30d)",
+    "daysToWithdraw": "Dias para sacar",
+    "notWithdrawable": "Nao pode sacar"
+  },
+  "leaguePower": {
+    "title": "Distribuicao de poder da liga",
+    "description": "Primeiro mostramos bases da comunidade e depois esses valores podem ser refinados com dados do Supabase.",
+    "chartTitle": "Base de poder por liga",
+    "selectLeague": "Selecionar liga",
+    "noData": "Ainda nao ha relatorios. Envie o primeiro no Calculator!",
+    "sampleSize": "Amostras",
+    "totalPower": "Poder total",
+    "gameCurrencies": "Game currencies",
+    "cryptoCurrencies": "Crypto currencies",
+    "activeUsers": "Active users",
+    "share": "Share",
+    "power": "Power",
+    "perBlock": "Per block",
+    "blockTime": "Block time",
+    "summaryTitle": "Destaques",
+    "summary": [
+      "Bronze e Silver crescem de forma gradual e ajudam a medir o jogo inicial.",
+      "Gold e Platinum concentram a competicao intermediaria e alta.",
+      "Diamond oferece recompensas maiores, mas tambem exige muito mais poder."
+    ]
+  },
+  "about": {
+    "title": "Sobre o RollerIntel",
+    "description": "Um projeto colaborativo de analise para jogadores de RollerCoin.",
+    "logicTitle": "Como funciona",
+    "logicIntro": "RollerIntel combina entradas do usuario, recompensas por liga, network power por moeda e regras USD para gerar estimativas comparaveis.",
+    "logicSections": [
+      {
+        "title": "1. Network power por moeda",
+        "body": "Cada moeda tem seu proprio network power. O sistema nao usa mais uma unica potencia compartilhada para toda a liga."
+      },
+      {
+        "title": "2. Formula de recompensa",
+        "body": "Recompensa por bloco = poder do usuario / network power da moeda x block reward. Depois o valor e convertido para estimativas por hora, dia, semana e mes de 30 dias."
+      },
+      {
+        "title": "3. Regras USD",
+        "body": "RLT usa 1 USD por padrao. RST e HMT sao tratados como tokens do jogo e sempre contam como 0 USD em rankings e calculos em dinheiro."
+      },
+      {
+        "title": "4. Relatorios colaborativos",
+        "body": "Quando voce envia um calculo, RollerIntel salva seus dados e a estimativa em Supabase power_reports para analise futura."
+      },
+      {
+        "title": "5. Ranking e comparacao de upgrade",
+        "body": "Coins to Mine ordena por Daily USD, enquanto Calculator compara sua liga atual com a proxima usando a mesma hipotese de network power."
+      }
+    ],
+    "items": [
+      "Combina recompensas estaticas de liga com dados de poder enviados pela comunidade.",
+      "O site e multilíngue, responsivo e preparado para compartilhamento em varios dispositivos.",
+      "Supabase PostgreSQL e o banco obrigatorio e Vercel e a hospedagem alvo.",
+      "Todos os numeros sao estimativas e devem ser usados como apoio de decisao."
+    ],
+    "contactTitle": "Contato",
+    "contactValue": "yutze0314.1@gmail.com"
+  },
+  "tip": {
+    "title": "Tip Me",
+    "description": "Se o RollerIntel for util para voce, apoie o projeto na sua rede cripto favorita.",
+    "selectChain": "Selecionar rede",
+    "walletAddress": "Endereco da carteira",
+    "scan": "Escanear QR",
+    "networkNote": "Confira rede e endereco antes de enviar."
+  }
+}

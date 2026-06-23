@@ -1,0 +1,152 @@
+{
+  "brand": "RollerIntel",
+  "tagline": "RollerCoin 聯賽算力大數據分析",
+  "nav": {
+    "calculator": "Calculator",
+    "coins": "Coins to Mine",
+    "leaguePower": "League Power",
+    "about": "About",
+    "tip": "Tip Me"
+  },
+  "language": "語言",
+  "common": {
+    "communitySignal": "Crowdsourcing Intelligence",
+    "copy": "複製地址",
+    "copied": "已複製",
+    "dailyEstimate": "每日預估",
+    "networkPower": "總算力",
+    "personalPower": "個人算力",
+    "league": "聯賽",
+    "nextLeague": "高一級聯賽",
+    "notAvailable": "無資料",
+    "learnMore": "了解更多"
+  },
+  "calculator": {
+    "eyebrow": "社群回報驅動的聯賽情報",
+    "title": "快速試算你的每日挖礦收益",
+    "description": "輸入當前級別、個人算力與該聯賽總算力，立即得到多幣種收益排行與升級建議。",
+    "formTitle": "收益試算",
+    "leagueLabel": "當前級別",
+    "userPower": "你的算力",
+    "networkPower": "全網算力",
+    "networkPowerHint": "每種幣都有自己的全網算力，允許你手動微調（預設值可由後台或眾包平均值提供）。",
+    "coin": "幣種",
+    "blockReward": "區塊獎勵",
+    "blockTime": "區塊時間",
+    "coinPrice": "幣價 (USD)",
+    "showAdvanced": "編輯獎勵/時間",
+    "hideAdvanced": "收合獎勵/時間",
+    "submit": "開始計算",
+    "helper": "點擊計算後會同步更新 Coins to Mine 頁面的假設值。",
+    "resultsTitle": "預估收益明細",
+    "perBlock": "每區塊",
+    "perHour": "每小時",
+    "perDay": "每日",
+    "perWeek": "每週",
+    "perMonth": "每月(30天)",
+    "share": "佔比(%)",
+    "usdPerDay": "USD/日",
+    "usdPerMonth": "USD/月",
+    "bestChoice": "當前最佳挖礦推薦",
+    "gameToken": "遊戲內代幣，無直接提現價值",
+    "totalDailyUsd": "每日總 USD",
+    "totalMonthlyUsd": "每月總 USD",
+    "upgradeTitle": "升級對比（下一級）",
+    "delta": "差異",
+    "deltaHint": "以「下一級聯賽」的全網算力基準與區塊獎勵計算差異。",
+    "topCoin": "最佳收益幣種",
+    "coinCount": "可挖幣種數",
+    "rewardIndex": "綜合收益指數",
+    "compareTitle": "升級利潤變化",
+    "compareDescription": "系統會自動套用高一級聯賽的預設總算力做比較。",
+    "topTier": "Diamond III 已是最高級別，因此不顯示升級對比。",
+    "supabasePending": "點擊計算會將本次試算條件回報到 Supabase，作為眾包算力樣本。",
+    "reportSaving": "正在將這次計算回報到 Supabase…",
+    "reportSuccess": "已成功回報到 Supabase（power_reports）。感謝你的眾包貢獻！",
+    "reportError": "回報 Supabase 失敗，請確認已在 Supabase 執行 power_reports 的 SQL 建表與 RLS 設定。",
+    "status": {
+      "good": "綠燈：升級值得積極評估",
+      "caution": "黃燈：收益接近，建議觀察",
+      "wait": "紅燈：升級後性價比可能下降",
+      "none": "最高級別"
+    }
+  },
+  "coins": {
+    "title": "各幣種每日預估收益",
+    "description": "依目前選定的聯賽與算力假設，將可挖幣種按照每日預估收益由高到低排序。",
+    "usingAssumption": "目前套用的試算條件",
+    "adjustHint": "若要更新條件，請回到 Calculator 重新計算。",
+    "dailyReward": "每日收益",
+    "blockReward": "單區塊獎勵",
+    "share": "你的算力佔比",
+    "monthly30": "每月(30天)",
+    "daysToWithdraw": "距離提現(天)",
+    "notWithdrawable": "不可提現"
+  },
+  "leaguePower": {
+    "title": "聯賽算力分佈",
+    "description": "先以社群基準值呈現聯賽級距，後續可接上 Supabase 回報數據持續校正。",
+    "chartTitle": "聯賽總算力基準",
+    "selectLeague": "選擇聯賽",
+    "noData": "尚未有回報資料，歡迎至計算機頁面提交您的第一筆回報！",
+    "sampleSize": "樣本數",
+    "totalPower": "聯賽總算力",
+    "gameCurrencies": "Game currencies",
+    "cryptoCurrencies": "Crypto currencies",
+    "activeUsers": "Active users",
+    "share": "佔比",
+    "power": "算力",
+    "perBlock": "Per block",
+    "blockTime": "Block time",
+    "summaryTitle": "分佈重點",
+    "summary": [
+      "Bronze 至 Silver 成長較平緩，適合觀察入門收益。",
+      "Gold 與 Platinum 區間是競爭最密集的中高階戰場。",
+      "Diamond 級別雖獎勵高，但總算力壓力也顯著提升。"
+    ]
+  },
+  "about": {
+    "title": "關於 RollerIntel",
+    "description": "這是一個為 RollerCoin 玩家打造的群眾外包分析專案，目標是讓聯賽算力與收益判斷更透明。",
+    "logicTitle": "運作邏輯",
+    "logicIntro": "RollerIntel 會把玩家輸入、聯賽獎勵常數、每幣獨立全網算力與 USD 價格規則整合，輸出可比較的收益結果。",
+    "logicSections": [
+      {
+        "title": "1. 每種幣獨立計算",
+        "body": "BTC、ETH、BNB、POL、DOGE、LTC、SOL、TRX、XRP、USDT、RLT、RST、HMT 都有各自的 Network Power。"
+      },
+      {
+        "title": "2. 收益公式",
+        "body": "每區塊個人收益 = 個人算力 / 該幣全網算力 × 該聯賽該幣區塊獎勵。之後再換算成每小時、每日、每週、每月（30 天）收益。"
+      },
+      {
+        "title": "3. USD 規則",
+        "body": "RLT 預設視為 1 USD；RST 與 HMT 屬於遊戲內代幣，在推薦排序與美元收益中固定視為 0 USD；其他幣種依 system_configs 中設定的 USD 價格換算。"
+      },
+      {
+        "title": "4. 眾包資料回報",
+        "body": "當你在 Calculator 按下「開始計算」時，系統會把個人算力、各幣全網算力、區塊時間與估算日收益回報到 Supabase 的 power_reports，供 League Power 與後續統計使用。"
+      },
+      {
+        "title": "5. 推薦排序與升級對比",
+        "body": "Coins to Mine 會以 Daily USD 由高到低排序；Calculator 會用同一套全網算力假設，比較目前聯賽與下一級聯賽的獎勵差異，協助判斷升級價值。"
+      }
+    ],
+    "items": [
+      "以靜態聯賽獎勵常數搭配社群回報算力，形成可持續迭代的分析模型。",
+      "全站支援多語言、RWD 響應式設計，便於社群分享與跨裝置瀏覽。",
+      "資料庫強制使用 Supabase PostgreSQL，前端部署目標為 Vercel。",
+      "所有收益試算皆為估算值，實際遊戲結果仍需依 RollerCoin 當下環境為準。"
+    ],
+    "contactTitle": "聯絡",
+    "contactValue": "yutze0314.1@gmail.com"
+  },
+  "tip": {
+    "title": "Tip Me",
+    "description": "如果 RollerIntel 對你有幫助，歡迎用你熟悉的鏈別打賞支持持續維護。",
+    "selectChain": "選擇鏈別",
+    "walletAddress": "錢包地址",
+    "scan": "掃描 QR Code",
+    "networkNote": "轉帳前請確認鏈別與地址完全正確。"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "brand": "RollerIntel",
+  "tagline": "Analyse de puissance de ligue RollerCoin",
+  "nav": {
+    "calculator": "Calculateur",
+    "coins": "Pièces à miner",
+    "leaguePower": "Puissance de ligue",
+    "about": "À propos",
+    "tip": "Pourboire"
+  },
+  "language": "Langue",
+  "common": {
+    "communitySignal": "Intelligence participative",
+    "copy": "Copier l'adresse",
+    "copied": "Copié",
+    "dailyEstimate": "Estimation quotidienne",
+    "networkPower": "Puissance réseau",
+    "personalPower": "Puissance personnelle",
+    "league": "Ligue",
+    "nextLeague": "Ligue suivante",
+    "notAvailable": "Indisponible",
+    "learnMore": "En savoir plus"
+  },
+  "calculator": {
+    "eyebrow": "Intelligence de ligue alimentée par les rapports de la communauté",
+    "title": "Estimez votre avantage de minage quotidien",
+    "description": "Sélectionnez votre ligue actuelle, saisissez votre puissance et la puissance réseau, puis comparez instantanément les récompenses et l'intérêt d'un upgrade.",
+    "formTitle": "Calculateur de récompenses",
+    "leagueLabel": "Ligue actuelle",
+    "userPower": "Votre puissance",
+    "networkPower": "Puissance réseau",
+    "networkPowerHint": "Chaque coin a sa propre puissance réseau. Vous pouvez ajuster les valeurs (les valeurs par défaut peuvent venir de l'admin ou de moyennes participatives).",
+    "coin": "Coin",
+    "blockReward": "Récompense par bloc",
+    "blockTime": "Temps par bloc",
+    "coinPrice": "Prix (USD)",
+    "showAdvanced": "Modifier récompense/temps",
+    "hideAdvanced": "Masquer récompense/temps",
+    "submit": "Lancer le calcul",
+    "helper": "Soumettre le formulaire met à jour les hypothèses utilisées dans Pièces à miner.",
+    "resultsTitle": "Gains estimés",
+    "perBlock": "Par bloc",
+    "perHour": "Par heure",
+    "perDay": "Par jour",
+    "perWeek": "Par semaine",
+    "perMonth": "Par mois (30 j)",
+    "share": "Part (%)",
+    "usdPerDay": "USD/jour",
+    "usdPerMonth": "USD/mois",
+    "bestChoice": "Meilleure pièce à miner maintenant",
+    "gameToken": "Jeton du jeu (pas de retrait direct)",
+    "totalDailyUsd": "Total USD/jour",
+    "totalMonthlyUsd": "Total USD/mois",
+    "upgradeTitle": "Comparaison d'upgrade (ligue suivante)",
+    "delta": "Delta",
+    "deltaHint": "Utilise la baseline de la ligue suivante pour la puissance réseau et la récompense par bloc.",
+    "topCoin": "Meilleure pièce",
+    "coinCount": "Pièces minables",
+    "rewardIndex": "Indice de récompense",
+    "compareTitle": "Delta de profit d'upgrade",
+    "compareDescription": "La comparaison utilise automatiquement la puissance de base de la ligue suivante.",
+    "topTier": "Diamond III est la ligue maximale ; la comparaison d'upgrade est masquée.",
+    "supabasePending": "Soumettre le calcul envoie vos données à Supabase comme échantillon participatif de puissance.",
+    "reportSaving": "Envoi de ce calcul à Supabase…",
+    "reportSuccess": "Envoyé à Supabase (power_reports). Merci pour votre contribution !",
+    "reportError": "Échec de l'envoi à Supabase. Vérifiez que la table power_reports et les politiques RLS sont bien créées.",
+    "status": {
+      "good": "Feu vert : l'upgrade semble intéressant",
+      "caution": "Feu jaune : marge faible, à surveiller",
+      "wait": "Feu rouge : l'upgrade peut réduire l'efficacité",
+      "none": "Ligue maximale"
+    }
+  },
+  "coins": {
+    "title": "Estimations quotidiennes par coin",
+    "description": "Les coins sont classés du plus au moins rentable selon la ligue et les hypothèses actuelles.",
+    "usingAssumption": "Hypothèses de calcul actuelles",
+    "adjustHint": "Revenez au Calculateur pour modifier les entrées.",
+    "dailyReward": "Récompense quotidienne",
+    "blockReward": "Récompense par bloc",
+    "share": "Votre part",
+    "monthly30": "Mensuel (30 j)",
+    "daysToWithdraw": "Jours avant retrait",
+    "notWithdrawable": "Retrait impossible"
+  },
+  "leaguePower": {
+    "title": "Répartition de puissance de ligue",
+    "description": "Les bases de la communauté sont affichées en premier, puis peuvent être affinées avec les rapports Supabase.",
+    "chartTitle": "Base de puissance par ligue",
+    "selectLeague": "Sélectionner une ligue",
+    "noData": "Aucun rapport pour l'instant. Envoyez le premier depuis la page Calculateur !",
+    "sampleSize": "Échantillons",
+    "totalPower": "Puissance totale",
+    "gameCurrencies": "Monnaies du jeu",
+    "cryptoCurrencies": "Cryptomonnaies",
+    "activeUsers": "Utilisateurs actifs",
+    "share": "Part",
+    "power": "Puissance",
+    "perBlock": "Par bloc",
+    "blockTime": "Temps de bloc",
+    "summaryTitle": "Points clés",
+    "summary": [
+      "Bronze à Silver progresse régulièrement et sert de repère pour le début de jeu.",
+      "Gold et Platinum concentrent la zone la plus compétitive du milieu au haut niveau.",
+      "Diamond offre de meilleures récompenses, mais la pression de puissance augmente fortement."
+    ]
+  },
+  "about": {
+    "title": "À propos de RollerIntel",
+    "description": "Un projet d'analyse participative pour les joueurs de RollerCoin, afin de rendre la puissance de ligue et les décisions de récompense plus lisibles.",
+    "logicTitle": "Fonctionnement",
+    "logicIntro": "RollerIntel combine les entrées utilisateur, les constantes de récompense par ligue, la puissance réseau par coin et les règles USD pour produire des estimations comparables.",
+    "logicSections": [
+      {
+        "title": "1. Puissance réseau par coin",
+        "body": "Chaque coin a sa propre puissance réseau. Le système n'utilise plus un seul modèle de puissance partagé pour tous les coins."
+      },
+      {
+        "title": "2. Formule de récompense",
+        "body": "Récompense par bloc = puissance utilisateur / puissance réseau du coin × récompense de bloc. L'app convertit ensuite en estimations horaires, journalières, hebdomadaires et mensuelles (30 jours)."
+      },
+      {
+        "title": "3. Règles USD",
+        "body": "RLT vaut 1 USD par défaut. RST et HMT sont des jetons du jeu et comptent toujours 0 USD dans les classements et les calculs de valeur en cash."
+      },
+      {
+        "title": "4. Rapports participatifs",
+        "body": "Quand vous soumettez un calcul, RollerIntel enregistre vos hypothèses et l'estimation dans Supabase power_reports pour de futures analyses."
+      },
+      {
+        "title": "5. Classement et comparaison d'upgrade",
+        "body": "Pièces à miner classe par USD/jour, tandis que le Calculateur compare votre ligue actuelle à la suivante avec les mêmes hypothèses réseau."
+      }
+    ],
+    "items": [
+      "Combine des constantes de récompense par ligue avec des données de puissance envoyées par la communauté.",
+      "Le site est multilingue, responsive et pensé pour être partagé rapidement sur tout appareil.",
+      "Supabase PostgreSQL est la base requise et Vercel est la plateforme d'hébergement cible.",
+      "Toutes les valeurs sont des estimations et doivent servir d'aide à la décision, pas de garantie."
+    ],
+    "contactTitle": "Contact",
+    "contactValue": "yutze0314.1@gmail.com"
+  },
+  "tip": {
+    "title": "Pourboire",
+    "description": "Si RollerIntel vous est utile, vous pouvez soutenir le projet via votre réseau crypto préféré.",
+    "selectChain": "Sélectionner un réseau",
+    "walletAddress": "Adresse du wallet",
+    "scan": "Scanner le QR Code",
+    "networkNote": "Vérifiez la chaîne et l'adresse avant d'envoyer."
+  }
+}

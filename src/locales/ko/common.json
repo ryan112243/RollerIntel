@@ -1,0 +1,152 @@
+{
+  "brand": "RollerIntel",
+  "tagline": "RollerCoin 리그 파워 분석",
+  "nav": {
+    "calculator": "계산기",
+    "coins": "채굴 코인",
+    "leaguePower": "리그 파워",
+    "about": "소개",
+    "tip": "후원하기"
+  },
+  "language": "언어",
+  "common": {
+    "communitySignal": "크라우드소싱 인텔리전스",
+    "copy": "주소 복사",
+    "copied": "복사됨",
+    "dailyEstimate": "일일 추정",
+    "networkPower": "네트워크 파워",
+    "personalPower": "개인 파워",
+    "league": "리그",
+    "nextLeague": "다음 리그",
+    "notAvailable": "사용 불가",
+    "learnMore": "자세히"
+  },
+  "calculator": {
+    "eyebrow": "커뮤니티 리포트로 만들어지는 리그 인사이트",
+    "title": "일일 채굴 수익을 추정하세요",
+    "description": "현재 리그를 선택하고 내 파워와 네트워크 파워를 입력한 뒤, 보상과 업그레이드 가치를 즉시 비교합니다.",
+    "formTitle": "보상 계산기",
+    "leagueLabel": "현재 리그",
+    "userPower": "내 파워",
+    "networkPower": "네트워크 파워",
+    "networkPowerHint": "코인마다 네트워크 파워가 다릅니다. 값을 직접 조정할 수 있으며(기본값은 관리자 설정 또는 크라우드 평균에서 올 수 있습니다).",
+    "coin": "코인",
+    "blockReward": "블록 보상",
+    "blockTime": "블록 시간",
+    "coinPrice": "가격 (USD)",
+    "showAdvanced": "보상/시간 편집",
+    "hideAdvanced": "보상/시간 숨기기",
+    "submit": "계산 실행",
+    "helper": "제출하면 Coins to Mine에서 사용하는 가정값이 업데이트됩니다.",
+    "resultsTitle": "추정 수익",
+    "perBlock": "블록당",
+    "perHour": "시간당",
+    "perDay": "일당",
+    "perWeek": "주당",
+    "perMonth": "월간 (30일)",
+    "share": "점유율 (%)",
+    "usdPerDay": "USD/일",
+    "usdPerMonth": "USD/월",
+    "bestChoice": "현재 추천 코인",
+    "gameToken": "게임 토큰(직접 출금 가치 없음)",
+    "totalDailyUsd": "총 USD/일",
+    "totalMonthlyUsd": "총 USD/월",
+    "upgradeTitle": "업그레이드 비교(다음 리그)",
+    "delta": "차이",
+    "deltaHint": "다음 리그의 네트워크 파워 기준과 블록 보상을 사용해 차이를 비교합니다.",
+    "topCoin": "최고 수익 코인",
+    "coinCount": "채굴 가능 코인 수",
+    "rewardIndex": "보상 지수",
+    "compareTitle": "업그레이드 수익 차이",
+    "compareDescription": "비교는 다음 리그의 기준 파워를 자동으로 사용합니다.",
+    "topTier": "Diamond III는 최상위 리그이므로 업그레이드 비교가 숨겨집니다.",
+    "supabasePending": "계산을 제출하면 입력값이 Supabase에 크라우드 파워 샘플로 저장됩니다.",
+    "reportSaving": "Supabase로 전송 중…",
+    "reportSuccess": "Supabase(power_reports)에 저장되었습니다. 기여해 주셔서 감사합니다!",
+    "reportError": "Supabase 전송 실패. power_reports 테이블과 RLS 정책이 생성되었는지 확인하세요.",
+    "status": {
+      "good": "초록: 업그레이드가 유망합니다",
+      "caution": "노랑: 차이가 작아 관찰이 필요합니다",
+      "wait": "빨강: 효율이 떨어질 수 있습니다",
+      "none": "최상위 리그"
+    }
+  },
+  "coins": {
+    "title": "코인별 일일 추정 보상",
+    "description": "현재 리그와 가정값을 기준으로 일일 추정이 높은 순서로 정렬됩니다.",
+    "usingAssumption": "현재 계산 가정",
+    "adjustHint": "입력을 바꾸려면 계산기로 돌아가세요.",
+    "dailyReward": "일일 보상",
+    "blockReward": "블록 보상",
+    "share": "내 점유율",
+    "monthly30": "월간 (30일)",
+    "daysToWithdraw": "출금까지(일)",
+    "notWithdrawable": "출금 불가"
+  },
+  "leaguePower": {
+    "title": "리그 파워 분포",
+    "description": "먼저 커뮤니티 기준값을 보여주고, 이후 Supabase 리포트 데이터로 보정합니다.",
+    "chartTitle": "리그 파워 기준",
+    "selectLeague": "리그 선택",
+    "noData": "아직 리포트가 없습니다. 계산기 페이지에서 첫 리포트를 제출해 주세요!",
+    "sampleSize": "샘플 수",
+    "totalPower": "총 파워",
+    "gameCurrencies": "게임 통화",
+    "cryptoCurrencies": "크립토 통화",
+    "activeUsers": "활성 사용자",
+    "share": "점유율",
+    "power": "파워",
+    "perBlock": "블록당",
+    "blockTime": "블록 시간",
+    "summaryTitle": "핵심 요약",
+    "summary": [
+      "Bronze~Silver는 완만하게 성장해 초반 기준을 잡기에 좋습니다.",
+      "Gold~Platinum은 중~상위 구간에서 경쟁이 가장 치열합니다.",
+      "Diamond는 보상이 높지만 필요한 파워도 크게 증가합니다."
+    ]
+  },
+  "about": {
+    "title": "RollerIntel 소개",
+    "description": "RollerCoin 플레이어를 위한 크라우드 분석 프로젝트로, 리그 파워와 보상 판단을 더 쉽게 읽을 수 있게 합니다.",
+    "logicTitle": "작동 방식",
+    "logicIntro": "RollerIntel은 사용자 입력, 리그 보상 상수, 코인별 네트워크 파워, USD 가격 규칙을 결합해 비교 가능한 추정치를 제공합니다.",
+    "logicSections": [
+      {
+        "title": "1. 코인별 네트워크 파워",
+        "body": "각 코인은 자체 네트워크 파워를 가집니다. 모든 코인이 하나의 리그 파워를 공유하는 구형 모델은 사용하지 않습니다."
+      },
+      {
+        "title": "2. 보상 공식",
+        "body": "블록당 보상 = 사용자 파워 / 코인 네트워크 파워 × 블록 보상. 이후 시간/일/주/30일 월간으로 환산합니다."
+      },
+      {
+        "title": "3. USD 규칙",
+        "body": "RLT는 기본 1 USD. RST와 HMT는 게임 토큰으로 간주되어 랭킹 및 현금 가치 계산에서 항상 0 USD입니다."
+      },
+      {
+        "title": "4. 크라우드 리포트",
+        "body": "계산을 제출하면 가정값과 추정 결과가 Supabase power_reports에 저장되어 이후 분석에 사용됩니다."
+      },
+      {
+        "title": "5. 랭킹 및 업그레이드 비교",
+        "body": "Coins to Mine는 Daily USD 기준으로 정렬하고, 계산기는 동일한 네트워크 가정으로 다음 리그와의 차이를 비교합니다."
+      }
+    ],
+    "items": [
+      "리그 보상 상수와 커뮤니티가 제공한 파워 데이터를 결합합니다.",
+      "다국어/완전 반응형으로 어떤 기기에서도 쉽게 공유할 수 있습니다.",
+      "필수 DB는 Supabase PostgreSQL이며, Vercel 배포를 목표로 합니다.",
+      "모든 값은 추정치이며, 보장이 아니라 의사결정 참고용입니다."
+    ],
+    "contactTitle": "연락",
+    "contactValue": "yutze0314.1@gmail.com"
+  },
+  "tip": {
+    "title": "후원하기",
+    "description": "RollerIntel이 도움이 되었다면, 선호하는 크립토 네트워크로 프로젝트를 후원할 수 있습니다.",
+    "selectChain": "네트워크 선택",
+    "walletAddress": "지갑 주소",
+    "scan": "QR 코드 스캔",
+    "networkNote": "전송 전 체인과 주소를 다시 확인하세요."
+  }
+}

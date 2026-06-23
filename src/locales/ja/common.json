@@ -1,0 +1,152 @@
+{
+  "brand": "RollerIntel",
+  "tagline": "RollerCoin リーグ算力アナリティクス",
+  "nav": {
+    "calculator": "計算機",
+    "coins": "採掘コイン",
+    "leaguePower": "リーグ算力",
+    "about": "概要",
+    "tip": "支援する"
+  },
+  "language": "言語",
+  "common": {
+    "communitySignal": "クラウドソーシング・インテリジェンス",
+    "copy": "アドレスをコピー",
+    "copied": "コピーしました",
+    "dailyEstimate": "日次推定",
+    "networkPower": "ネットワーク算力",
+    "personalPower": "個人算力",
+    "league": "リーグ",
+    "nextLeague": "次のリーグ",
+    "notAvailable": "利用不可",
+    "learnMore": "詳細"
+  },
+  "calculator": {
+    "eyebrow": "コミュニティ報告で進化するリーグ分析",
+    "title": "日々の採掘効率を推定",
+    "description": "現在のリーグを選び、あなたの算力とネットワーク算力を入力して、報酬とアップグレード価値をすぐ比較できます。",
+    "formTitle": "報酬計算機",
+    "leagueLabel": "現在のリーグ",
+    "userPower": "あなたの算力",
+    "networkPower": "ネットワーク算力",
+    "networkPowerHint": "コインごとにネットワーク算力は別です。値は調整できます（初期値は管理者設定やクラウド平均から）。",
+    "coin": "コイン",
+    "blockReward": "ブロック報酬",
+    "blockTime": "ブロック時間",
+    "coinPrice": "価格 (USD)",
+    "showAdvanced": "報酬/時間を編集",
+    "hideAdvanced": "報酬/時間を非表示",
+    "submit": "計算する",
+    "helper": "送信すると「採掘コイン」で使う前提条件が更新されます。",
+    "resultsTitle": "推定収益",
+    "perBlock": "ブロックあたり",
+    "perHour": "時間あたり",
+    "perDay": "日あたり",
+    "perWeek": "週あたり",
+    "perMonth": "月あたり (30日)",
+    "share": "シェア (%)",
+    "usdPerDay": "USD/日",
+    "usdPerMonth": "USD/月",
+    "bestChoice": "今のおすすめコイン",
+    "gameToken": "ゲーム内トークン（直接換金なし）",
+    "totalDailyUsd": "合計 USD/日",
+    "totalMonthlyUsd": "合計 USD/月",
+    "upgradeTitle": "アップグレード比較（次リーグ）",
+    "delta": "差分",
+    "deltaHint": "次リーグのネットワーク算力基準とブロック報酬を使って差分を比較します。",
+    "topCoin": "最も稼げるコイン",
+    "coinCount": "採掘可能コイン数",
+    "rewardIndex": "報酬指数",
+    "compareTitle": "アップグレード利益差分",
+    "compareDescription": "比較では次リーグの基準算力を自動で使用します。",
+    "topTier": "Diamond III は最高リーグのため、比較は表示されません。",
+    "supabasePending": "送信すると入力内容が Supabase にクラウド算力サンプルとして保存されます。",
+    "reportSaving": "Supabase に送信中…",
+    "reportSuccess": "Supabase (power_reports) に送信しました。ご協力ありがとうございます！",
+    "reportError": "Supabase 送信に失敗しました。power_reports テーブルと RLS ポリシーを確認してください。",
+    "status": {
+      "good": "緑：アップグレードは有望",
+      "caution": "黄：差が小さいので様子見推奨",
+      "wait": "赤：効率が下がる可能性",
+      "none": "最高リーグ"
+    }
+  },
+  "coins": {
+    "title": "コイン別 日次推定収益",
+    "description": "現在のリーグと前提条件で、日次推定が高い順に並びます。",
+    "usingAssumption": "現在の計算前提",
+    "adjustHint": "入力を変える場合は計算機に戻ってください。",
+    "dailyReward": "日次報酬",
+    "blockReward": "ブロック報酬",
+    "share": "あなたのシェア",
+    "monthly30": "月間 (30日)",
+    "daysToWithdraw": "出金までの日数",
+    "notWithdrawable": "出金不可"
+  },
+  "leaguePower": {
+    "title": "リーグ算力分布",
+    "description": "まずコミュニティ基準値を表示し、後から Supabase の報告データで精度を上げます。",
+    "chartTitle": "リーグ算力の基準",
+    "selectLeague": "リーグを選択",
+    "noData": "まだ報告がありません。計算機ページから最初の報告を送ってください！",
+    "sampleSize": "サンプル数",
+    "totalPower": "総算力",
+    "gameCurrencies": "ゲーム通貨",
+    "cryptoCurrencies": "暗号資産",
+    "activeUsers": "アクティブユーザー",
+    "share": "シェア",
+    "power": "算力",
+    "perBlock": "ブロックあたり",
+    "blockTime": "ブロック時間",
+    "summaryTitle": "ポイント",
+    "summary": [
+      "Bronze〜Silver は緩やかに成長し、序盤の目安になります。",
+      "Gold〜Platinum は中〜上級帯で競争が最も激しいゾーンです。",
+      "Diamond は報酬が高い一方、必要算力も大きく上がります。"
+    ]
+  },
+  "about": {
+    "title": "RollerIntel について",
+    "description": "RollerCoin プレイヤー向けのクラウド分析プロジェクト。リーグ算力と報酬判断をわかりやすくします。",
+    "logicTitle": "仕組み",
+    "logicIntro": "RollerIntel はユーザー入力、リーグ報酬定数、コイン別ネットワーク算力、USD 価格ルールを統合し、比較可能な推定値を出します。",
+    "logicSections": [
+      {
+        "title": "1. コイン別ネットワーク算力",
+        "body": "各コインには独自のネットワーク算力があります。リーグ全体で 1 つの算力を共有する旧モデルは使用しません。"
+      },
+      {
+        "title": "2. 報酬計算式",
+        "body": "ブロックあたり報酬 = 個人算力 / コインのネットワーク算力 × ブロック報酬。時間/日/週/30日月間へ換算します。"
+      },
+      {
+        "title": "3. USD ルール",
+        "body": "RLT は既定で 1 USD。RST と HMT はゲーム内トークンとして扱い、ランキング/現金価値計算では常に 0 USD です。"
+      },
+      {
+        "title": "4. クラウド報告",
+        "body": "計算を送信すると、前提条件と推定値が Supabase の power_reports に保存され、分析に利用されます。"
+      },
+      {
+        "title": "5. ランキングと比較",
+        "body": "採掘コインは Daily USD で並べ替え、計算機は同じ前提で次リーグとの差分を比較します。"
+      }
+    ],
+    "items": [
+      "固定のリーグ報酬定数と、コミュニティから集まる算力データを組み合わせます。",
+      "多言語対応・完全レスポンシブで、どの端末でも共有しやすい設計です。",
+      "必須 DB は Supabase PostgreSQL、ホスティングは Vercel を想定しています。",
+      "数値は推定であり、保証ではなく意思決定の補助として利用してください。"
+    ],
+    "contactTitle": "連絡先",
+    "contactValue": "yutze0314.1@gmail.com"
+  },
+  "tip": {
+    "title": "支援する",
+    "description": "RollerIntel が役立ったら、お好みの暗号資産ネットワークで支援できます。",
+    "selectChain": "ネットワークを選択",
+    "walletAddress": "ウォレットアドレス",
+    "scan": "QRコードを読み取る",
+    "networkNote": "送金前にチェーンとアドレスを確認してください。"
+  }
+}

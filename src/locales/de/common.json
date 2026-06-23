@@ -1,0 +1,152 @@
+{
+  "brand": "RollerIntel",
+  "tagline": "RollerCoin-Liga-Power-Analyse",
+  "nav": {
+    "calculator": "Rechner",
+    "coins": "Coins zum Minen",
+    "leaguePower": "Liga-Power",
+    "about": "Über",
+    "tip": "Tip Me"
+  },
+  "language": "Sprache",
+  "common": {
+    "communitySignal": "Crowdsourcing Intelligence",
+    "copy": "Adresse kopieren",
+    "copied": "Kopiert",
+    "dailyEstimate": "Tägliche Schätzung",
+    "networkPower": "Netzwerk-Power",
+    "personalPower": "Persönliche Power",
+    "league": "Liga",
+    "nextLeague": "Nächste Liga",
+    "notAvailable": "Nicht verfügbar",
+    "learnMore": "Mehr erfahren"
+  },
+  "calculator": {
+    "eyebrow": "Liga-Intelligence basierend auf Community-Reports",
+    "title": "Schätze deinen täglichen Mining-Vorteil",
+    "description": "Wähle deine aktuelle Liga, gib deine Power und die Netzwerk-Power ein und vergleiche sofort Rewards und Upgrade-Wert.",
+    "formTitle": "Reward-Rechner",
+    "leagueLabel": "Aktuelle Liga",
+    "userPower": "Deine Power",
+    "networkPower": "Netzwerk-Power",
+    "networkPowerHint": "Jeder Coin hat seine eigene Netzwerk-Power. Du kannst die Werte feinjustieren (Standardwerte kommen aus dem Admin oder aus Crowdsourcing-Durchschnitten).",
+    "coin": "Coin",
+    "blockReward": "Block-Reward",
+    "blockTime": "Block-Zeit",
+    "coinPrice": "Preis (USD)",
+    "showAdvanced": "Reward/Zeit bearbeiten",
+    "hideAdvanced": "Reward/Zeit ausblenden",
+    "submit": "Berechnung starten",
+    "helper": "Das Absenden aktualisiert die Annahmen für „Coins zum Minen“.",
+    "resultsTitle": "Geschätzte Einnahmen",
+    "perBlock": "Pro Block",
+    "perHour": "Pro Stunde",
+    "perDay": "Pro Tag",
+    "perWeek": "Pro Woche",
+    "perMonth": "Pro Monat (30T)",
+    "share": "Anteil (%)",
+    "usdPerDay": "USD/Tag",
+    "usdPerMonth": "USD/Monat",
+    "bestChoice": "Bester Coin zum Minen",
+    "gameToken": "In-Game-Token (kein direkter Cash-out)",
+    "totalDailyUsd": "Tägliches USD-Total",
+    "totalMonthlyUsd": "Monatliches USD-Total",
+    "upgradeTitle": "Upgrade-Vergleich (nächste Liga)",
+    "delta": "Delta",
+    "deltaHint": "Nutzt die Baseline der nächsten Liga für Netzwerk-Power und Block-Reward.",
+    "topCoin": "Top-Coin",
+    "coinCount": "Minbare Coins",
+    "rewardIndex": "Reward-Index",
+    "compareTitle": "Upgrade-Gewinn-Delta",
+    "compareDescription": "Der Vergleich nutzt automatisch die Basis-Power der nächsten Liga.",
+    "topTier": "Diamond III ist die höchste Liga, daher ist der Upgrade-Vergleich ausgeblendet.",
+    "supabasePending": "Beim Absenden werden deine Eingaben als Crowdsourcing-Power-Sample an Supabase gemeldet.",
+    "reportSaving": "Sende diese Berechnung an Supabase…",
+    "reportSuccess": "An Supabase gesendet (power_reports). Danke fürs Mitmachen!",
+    "reportError": "Supabase-Report fehlgeschlagen. Bitte stelle sicher, dass die power_reports-Tabelle und RLS-Policies in Supabase vorhanden sind.",
+    "status": {
+      "good": "Grün: Upgrade wirkt sinnvoll",
+      "caution": "Gelb: geringe Marge, erst beobachten",
+      "wait": "Rot: Upgrade könnte die Effizienz senken",
+      "none": "Höchste Liga"
+    }
+  },
+  "coins": {
+    "title": "Tägliche Schätzungen nach Coin",
+    "description": "Coins werden nach der aktuellen Liga und den Power-Annahmen von hoch nach niedrig sortiert.",
+    "usingAssumption": "Aktuelle Berechnungsannahmen",
+    "adjustHint": "Zurück zum Rechner, um die Eingaben zu ändern.",
+    "dailyReward": "Täglicher Reward",
+    "blockReward": "Block-Reward",
+    "share": "Dein Anteil",
+    "monthly30": "Monatlich (30T)",
+    "daysToWithdraw": "Tage bis Auszahlung",
+    "notWithdrawable": "Nicht auszahlbar"
+  },
+  "leaguePower": {
+    "title": "Verteilung der Liga-Power",
+    "description": "Zuerst werden Community-Baselines angezeigt und später mit Supabase-Reports verfeinert.",
+    "chartTitle": "Liga-Power-Baseline",
+    "selectLeague": "Liga auswählen",
+    "noData": "Noch keine Reports. Sende den ersten über die Rechner-Seite!",
+    "sampleSize": "Samples",
+    "totalPower": "Gesamt-Power",
+    "gameCurrencies": "Game Currencies",
+    "cryptoCurrencies": "Crypto Currencies",
+    "activeUsers": "Aktive Nutzer",
+    "share": "Anteil",
+    "power": "Power",
+    "perBlock": "Pro Block",
+    "blockTime": "Block-Zeit",
+    "summaryTitle": "Highlights",
+    "summary": [
+      "Bronze bis Silver wächst stetig und eignet sich als Early-Game-Benchmark.",
+      "Gold und Platinum sind die kompetitivste Mid-to-High-Tier-Zone.",
+      "Diamond bringt höhere Rewards, aber die benötigte Power steigt stark."
+    ]
+  },
+  "about": {
+    "title": "Über RollerIntel",
+    "description": "Ein Crowdsourcing-Analyseprojekt für RollerCoin-Spieler, das Liga-Power und Reward-Entscheidungen leichter verständlich macht.",
+    "logicTitle": "So funktioniert's",
+    "logicIntro": "RollerIntel kombiniert Nutzereingaben, Liga-Reward-Konstanten, coin-spezifische Netzwerk-Power und USD-Preisregeln zu vergleichbaren Schätzungen.",
+    "logicSections": [
+      {
+        "title": "1. Netzwerk-Power pro Coin",
+        "body": "Jeder Coin hat seine eigene Netzwerk-Power. Das System nutzt nicht mehr ein einziges gemeinsames Power-Modell für alle Coins."
+      },
+      {
+        "title": "2. Reward-Formel",
+        "body": "Reward pro Block = Nutzer-Power / Netzwerk-Power des Coins × Block-Reward. Danach wird in Stunden-, Tages-, Wochen- und 30-Tage-Monatswerte umgerechnet."
+      },
+      {
+        "title": "3. USD-Regeln",
+        "body": "RLT ist standardmäßig 1 USD. RST und HMT gelten als In-Game-Tokens und zählen in Rankings und Cash-Value-Berechnungen immer als 0 USD."
+      },
+      {
+        "title": "4. Crowdsourcing-Reports",
+        "body": "Wenn du eine Berechnung absendest, speichert RollerIntel deine Annahmen und die Schätzung in Supabase power_reports für spätere Analysen."
+      },
+      {
+        "title": "5. Ranking und Upgrade-Vergleich",
+        "body": "„Coins zum Minen“ sortiert nach Daily USD, während der Rechner deine aktuelle Liga gegen die nächste Liga mit denselben Netzwerk-Annahmen vergleicht."
+      }
+    ],
+    "items": [
+      "Kombiniert statische Liga-Reward-Konstanten mit Power-Daten aus der Community.",
+      "Mehrsprachig, vollständig responsiv und für schnelles Teilen auf allen Geräten gebaut.",
+      "Supabase PostgreSQL ist die verpflichtende Datenbank; Vercel ist die Ziel-Hosting-Plattform.",
+      "Alle Werte sind Schätzungen und dienen als Entscheidungshilfe, nicht als Garantie."
+    ],
+    "contactTitle": "Kontakt",
+    "contactValue": "yutze0314.1@gmail.com"
+  },
+  "tip": {
+    "title": "Tip Me",
+    "description": "Wenn RollerIntel dir hilft, kannst du das Projekt gern über dein bevorzugtes Krypto-Netzwerk unterstützen.",
+    "selectChain": "Netzwerk auswählen",
+    "walletAddress": "Wallet-Adresse",
+    "scan": "QR-Code scannen",
+    "networkNote": "Bitte prüfe Netzwerk und Adresse vor dem Senden."
+  }
+}

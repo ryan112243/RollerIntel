@@ -1,0 +1,13 @@
+import type { CoinSymbol } from "@/constants/coins";
+
+export const DEFAULT_WITHDRAW_MINIMUMS: Partial<Record<CoinSymbol, number>> = {
+  XRP: 40,
+  TRX: 300,
+  DOGE: 220,
+  BTC: 0.00085,
+  ETH: 0.014,
+  BNB: 0.06,
+  POL: 300,
+  SOL: 0.6,
+  LTC: 5,
+};
