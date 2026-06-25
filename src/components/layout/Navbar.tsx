@@ -39,7 +39,7 @@ export function Navbar() {
           type="button"
           onClick={() => setIsOpen((current) => !current)}
           className="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white sm:hidden"
-          aria-label="Toggle navigation"
+          aria-label={t("nav.toggleNavigation")}
         >
           {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>

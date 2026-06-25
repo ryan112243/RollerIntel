@@ -3,23 +3,14 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
-import { CoinLogo } from "@/components/ui/CoinLogo";
-import { COINS, USD_RULES, type CoinSymbol } from "@/constants/coins";
-import { LEAGUES, type LeagueName } from "@/constants/leagues";
-import { fetchLeagueCoinSummary } from "@/services/leagueReports";
-import { useConfigStore } from "@/stores/useConfigStore";
-import { cn } from "@/lib/utils";
-import { formatHashrateHs, formatNumber } from "@/utils/formatters";
-import { formatHhMmSs } from "@/utils/powerUnits";
+import { LEAGUE_COLORS, LEAGUES, type LeagueName } from "@/constants/leagues";
+import { fetchLeaguePowerBuckets, type LeaguePowerBucket } from "@/services/leagueReports";
+import { formatNumber } from "@/utils/formatters";
 
 export default function LeaguePowerPage() {
   const { i18n, t } = useTranslation();
-  const blockRewardsByLeague = useConfigStore((state) => state.blockRewardsByLeague);
-  const blockTimesSeconds = useConfigStore((state) => state.blockTimesSeconds);
-
   const [selectedLeague, setSelectedLeague] = useState<LeagueName>("Bronze I");
-  const [sampleSize, setSampleSize] = useState(0);
-  const [avgPowers, setAvgPowers] = useState<Record<CoinSymbol, number> | null>(null);
+  const [buckets, setBuckets] = useState<LeaguePowerBucket[]>([]);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -27,17 +18,15 @@ export default function LeaguePowerPage() {
     let active = true;
     setIsLoading(true);
     setErrorMessage(null);
-    void fetchLeagueCoinSummary(selectedLeague)
-      .then((summary) => {
+    void fetchLeaguePowerBuckets()
+      .then((data) => {
         if (!active) return;
-        setSampleSize(summary.sampleSize);
-        setAvgPowers(summary.avgNetworkPowersHs);
+        setBuckets(data);
       })
       .catch(() => {
         if (!active) return;
         setErrorMessage("load_error");
-        setSampleSize(0);
-        setAvgPowers(null);
+        setBuckets([]);
       })
       .finally(() => {
         if (!active) return;
@@ -47,39 +36,16 @@ export default function LeaguePowerPage() {
     return () => {
       active = false;
     };
-  }, [selectedLeague]);
+  }, []);
 
-  const leagueRewards = blockRewardsByLeague[selectedLeague] ?? {};
-
-  const totalPower = useMemo(() => {
-    if (!avgPowers) return 0;
-    return COINS.reduce((sum, coin) => sum + (avgPowers[coin] ?? 0), 0);
-  }, [avgPowers]);
+  const selectedBucket = useMemo(
+    () => buckets.find((item) => item.league === selectedLeague) ?? null,
+    [buckets, selectedLeague],
+  );
 
   const pieData = useMemo(() => {
-    if (!avgPowers) return [];
-    return COINS.map((coin) => ({
-      coin,
-      value: avgPowers[coin] ?? 0,
-    })).filter((item) => item.value > 0);
-  }, [avgPowers]);
-
-  const pieColors = [
-    "#22d3ee",
-    "#60a5fa",
-    "#a78bfa",
-    "#fbbf24",
-    "#34d399",
-    "#fb7185",
-    "#f97316",
-    "#38bdf8",
-    "#c084fc",
-    "#94a3b8",
-    "#e2e8f0",
-  ];
-
-  const gameCoins: CoinSymbol[] = ["RLT", "RST"];
-  const cryptoCoins = COINS.filter((coin) => !gameCoins.includes(coin) && coin !== "HMT");
+    return buckets.filter((item) => item.sampleSize > 0).map((item) => ({ name: item.league, value: item.sharePercent }));
+  }, [buckets]);
 
   return (
     <section className="grid gap-6">
@@ -112,22 +78,24 @@ export default function LeaguePowerPage() {
                 <ActivitySquare className="h-5 w-5 text-cyan-200" />
               </div>
               <div>
-                <p className="text-xs uppercase tracking-[0.25em] text-white/45">{t("leaguePower.totalPower")}</p>
-                <p className="mt-1 text-2xl font-semibold text-white">{formatHashrateHs(totalPower, i18n.language)}</p>
+                <p className="text-xs uppercase tracking-[0.25em] text-white/45">{t("leaguePower.averagePower")}</p>
+                <p className="mt-1 text-2xl font-semibold text-white">
+                  {selectedBucket ? `${formatNumber(selectedBucket.avgPowerPhs, i18n.language, 2)} Ph/s` : "-"}
+                </p>
               </div>
             </div>
             <div className="text-right text-sm text-white/60">
               <p className="inline-flex items-center gap-2">
                 <Users className="h-4 w-4" />
-                {t("leaguePower.sampleSize")}: {sampleSize}
+                {t("leaguePower.sampleSize")}: {selectedBucket?.sampleSize ?? 0}
               </p>
             </div>
           </div>
 
           <div className="mt-6 h-[360px] rounded-[1.75rem] border border-white/10 bg-white/5 p-4">
             {isLoading ? (
-              <div className="grid h-full place-items-center text-sm text-white/60">Loading...</div>
-            ) : sampleSize === 0 || !avgPowers ? (
+              <div className="grid h-full place-items-center text-sm text-white/60">{t("leaguePower.loading")}</div>
+            ) : pieData.length === 0 ? (
               <div className="grid h-full place-items-center text-center text-sm text-white/70">{t("leaguePower.noData")}</div>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
@@ -135,13 +103,12 @@ export default function LeaguePowerPage() {
                   <Tooltip
                     contentStyle={{ background: "#020617", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 18 }}
                     formatter={(value: number, name: string) => {
-                      const pct = totalPower > 0 ? (value / totalPower) * 100 : 0;
-                      return [`${formatNumber(pct, i18n.language, 2)}% • ${formatHashrateHs(value, i18n.language)}`, name];
+                      return [`${formatNumber(value, i18n.language, 2)}%`, name];
                     }}
                   />
-                  <Pie data={pieData} dataKey="value" nameKey="coin" innerRadius="55%" outerRadius="85%" paddingAngle={2}>
+                  <Pie data={pieData} dataKey="value" nameKey="name" innerRadius="55%" outerRadius="85%" paddingAngle={2}>
                     {pieData.map((entry, idx) => (
-                      <Cell key={entry.coin} fill={pieColors[idx % pieColors.length]} />
+                      <Cell key={entry.name} fill={LEAGUE_COLORS[entry.name as LeagueName] ?? Object.values(LEAGUE_COLORS)[idx % LEAGUES.length]} />
                     ))}
                   </Pie>
                 </PieChart>
@@ -151,69 +118,48 @@ export default function LeaguePowerPage() {
 
           {errorMessage ? (
             <div className="mt-4 rounded-2xl border border-rose-400/25 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">
-              Load error
+              {t("leaguePower.loadError")}
             </div>
           ) : null}
         </article>
 
         <article className="grid gap-6">
           <section className="rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur xl:p-8">
-            <h2 className="text-xs uppercase tracking-[0.25em] text-white/45">{t("leaguePower.gameCurrencies")}</h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {gameCoins.map((coin) => {
-                const power = avgPowers?.[coin] ?? 0;
-                const share = totalPower > 0 ? (power / totalPower) * 100 : 0;
-                const reward = leagueRewards[coin] ?? 0;
-                const blockTime = blockTimesSeconds[coin] ?? 600;
-
-                return (
-                  <div key={coin} className="rounded-3xl border border-white/10 bg-slate-950/55 p-4">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <CoinLogo coin={coin} />
-                        <p className="font-semibold text-white">{coin}</p>
-                      </div>
-                      <p className="text-sm font-semibold text-white/80">{formatNumber(share, i18n.language, 2)}%</p>
-                    </div>
-                    <div className="mt-4 grid gap-2 text-xs text-white/60">
-                      <p>{t("leaguePower.power")}: <span className="text-white/80">{formatHashrateHs(power, i18n.language)}</span></p>
-                      <p>{t("leaguePower.activeUsers")}: <span className="text-white/80">{sampleSize}</span></p>
-                      <p>{t("leaguePower.perBlock")}: <span className="text-white/80">{reward}</span></p>
-                      <p>{t("leaguePower.blockTime")}: <span className="text-white/80">{formatHhMmSs(blockTime)}</span></p>
-                    </div>
-                  </div>
-                );
-              })}
+            <h2 className="text-xs uppercase tracking-[0.25em] text-white/45">{t("leaguePower.selectedLeagueTitle")}</h2>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-3xl border border-white/10 bg-slate-950/55 p-4">
+                <p className="text-xs uppercase tracking-[0.2em] text-white/45">{t("common.league")}</p>
+                <p className="mt-3 text-lg font-semibold text-white">{selectedLeague}</p>
+              </div>
+              <div className="rounded-3xl border border-white/10 bg-slate-950/55 p-4">
+                <p className="text-xs uppercase tracking-[0.2em] text-white/45">{t("leaguePower.averagePower")}</p>
+                <p className="mt-3 text-lg font-semibold text-white">
+                  {selectedBucket ? `${formatNumber(selectedBucket.avgPowerPhs, i18n.language, 2)} Ph/s` : "-"}
+                </p>
+              </div>
+              <div className="rounded-3xl border border-white/10 bg-slate-950/55 p-4">
+                <p className="text-xs uppercase tracking-[0.2em] text-white/45">{t("leaguePower.distribution")}</p>
+                <p className="mt-3 text-lg font-semibold text-white">
+                  {selectedBucket ? `${formatNumber(selectedBucket.sharePercent, i18n.language, 2)}%` : "-"}
+                </p>
+              </div>
             </div>
           </section>
 
           <section className="rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur xl:p-8">
-            <h2 className="text-xs uppercase tracking-[0.25em] text-white/45">{t("leaguePower.cryptoCurrencies")}</h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {cryptoCoins.map((coin) => {
-                const power = avgPowers?.[coin] ?? 0;
-                const share = totalPower > 0 ? (power / totalPower) * 100 : 0;
-                const reward = leagueRewards[coin] ?? 0;
-                const blockTime = blockTimesSeconds[coin] ?? 600;
-
-                return (
-                  <div key={coin} className={cn("rounded-3xl border border-white/10 bg-slate-950/55 p-4", USD_RULES[coin] === "zero" && "opacity-70")}>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <CoinLogo coin={coin} />
-                        <p className="font-semibold text-white">{coin}</p>
-                      </div>
-                      <p className="text-sm font-semibold text-white/80">{formatNumber(share, i18n.language, 2)}%</p>
-                    </div>
-                    <div className="mt-4 grid gap-2 text-xs text-white/60">
-                      <p>{t("leaguePower.power")}: <span className="text-white/80">{formatHashrateHs(power, i18n.language)}</span></p>
-                      <p>{t("leaguePower.activeUsers")}: <span className="text-white/80">{sampleSize}</span></p>
-                      <p>{t("leaguePower.perBlock")}: <span className="text-white/80">{reward}</span></p>
-                      <p>{t("leaguePower.blockTime")}: <span className="text-white/80">{formatHhMmSs(blockTime)}</span></p>
-                    </div>
+            <h2 className="text-xs uppercase tracking-[0.25em] text-white/45">{t("leaguePower.leagueDistributionTitle")}</h2>
+            <div className="mt-4 grid gap-3">
+              {buckets.map((bucket) => (
+                <div key={bucket.league} className="grid items-center gap-3 rounded-3xl border border-white/10 bg-slate-950/55 p-4 md:grid-cols-[1fr_160px_140px_140px]">
+                  <div className="flex items-center gap-3">
+                    <span className="h-3 w-3 rounded-full" style={{ backgroundColor: LEAGUE_COLORS[bucket.league] }} />
+                    <p className="font-semibold text-white">{bucket.league}</p>
                   </div>
-                );
-              })}
+                  <p className="text-sm text-white/70">{formatNumber(bucket.avgPowerPhs, i18n.language, 2)} Ph/s</p>
+                  <p className="text-sm text-white/70">{t("leaguePower.samplesValue", { count: bucket.sampleSize })}</p>
+                  <p className="text-sm text-white/70">{formatNumber(bucket.sharePercent, i18n.language, 2)}%</p>
+                </div>
+              ))}
             </div>
           </section>
         </article>

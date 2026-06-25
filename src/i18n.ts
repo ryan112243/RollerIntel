@@ -21,13 +21,20 @@ const resources = {
   ko: { translation: ko },
 };
 
-const savedLanguage = window.localStorage.getItem("rollerintel-language");
-const initialLanguage = savedLanguage && savedLanguage in resources ? savedLanguage : "zh-TW";
+const LANGUAGE_STORAGE_KEY = "rollerintel-language";
+const LANGUAGE_VERSION_KEY = "rollerintel-language-version";
+const LANGUAGE_VERSION = "3";
+
+const savedLanguage =
+  window.localStorage.getItem(LANGUAGE_VERSION_KEY) === LANGUAGE_VERSION
+    ? window.localStorage.getItem(LANGUAGE_STORAGE_KEY)
+    : null;
+const initialLanguage = savedLanguage && savedLanguage in resources ? savedLanguage : "en";
 
 i18n.use(initReactI18next).init({
   resources,
   lng: initialLanguage,
-  fallbackLng: "zh-TW",
+  fallbackLng: "en",
   debug: false,
   interpolation: {
     escapeValue: false,
@@ -35,7 +42,8 @@ i18n.use(initReactI18next).init({
 });
 
 i18n.on("languageChanged", (language) => {
-  window.localStorage.setItem("rollerintel-language", language);
+  window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+  window.localStorage.setItem(LANGUAGE_VERSION_KEY, LANGUAGE_VERSION);
 });
 
 export default i18n;

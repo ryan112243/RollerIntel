@@ -1,4 +1,5 @@
 import { Flame } from "lucide-react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { CoinLogo } from "@/components/ui/CoinLogo";
@@ -14,11 +15,19 @@ export default function CoinsToMinePage() {
   const { i18n, t } = useTranslation();
   const coinPricesUsd = useConfigStore((state) => state.coinPricesUsd);
   const withdrawMinimums = useConfigStore((state) => state.withdrawMinimums);
-  const { blockRewards, blockTimes, networkPowers, selectedLeague, userPower } = useLeagueStore();
+  const { allocationPercents, blockRewards, blockTimes, calculationMode, networkPowers, selectedLeague, userPower } = useLeagueStore();
+
+  const engineAllocationPercents = useMemo(() => {
+    if (calculationMode === "bestCoin") {
+      return Object.fromEntries(Object.keys(allocationPercents).map((coin) => [coin, 100])) as typeof allocationPercents;
+    }
+    return allocationPercents;
+  }, [allocationPercents, calculationMode]);
 
   const rows = calculateAllCoins({
     league: selectedLeague,
     userPower,
+    allocationPercents: engineAllocationPercents,
     networkPowers,
     blockRewards,
     blockTimes,
@@ -76,7 +85,7 @@ export default function CoinsToMinePage() {
                   {t("calculator.networkPower")}: {formatNumber(networkPowers[row.coin].value, i18n.language, 4)} {networkPowers[row.coin].unit}
                 </p>
                 <p className="text-sm text-white/45">
-                  {t("calculator.coinPrice")}: {formatUsd(row.priceUsd, "en-US")}
+                  {t("calculator.coinPrice")}: {formatUsd(row.priceUsd, i18n.language)}
                 </p>
                 <p className="text-sm text-white/45">
                   {t("coins.share")}: {formatFixed(row.sharePercent, 6)}%
@@ -89,9 +98,9 @@ export default function CoinsToMinePage() {
             <div>
               <p className="text-sm text-white/45">{t("coins.dailyReward")}</p>
               <p className="mt-2 text-xl font-semibold text-white">{formatFixed(row.perDay, 6)}</p>
-              <p className="mt-1 text-sm text-white/45">{formatUsd(row.usdPerDay, "en-US")} / day</p>
+              <p className="mt-1 text-sm text-white/45">{t("coins.dailyUsdValue", { value: formatUsd(row.usdPerDay, i18n.language) })}</p>
               <p className="mt-3 text-sm text-white/45">{t("coins.monthly30")}: {formatFixed(monthlyAmount, 6)}</p>
-              <p className="mt-1 text-sm text-white/45">{formatUsd(monthlyUsd, "en-US")} / month</p>
+              <p className="mt-1 text-sm text-white/45">{t("coins.monthlyUsdValue", { value: formatUsd(monthlyUsd, i18n.language) })}</p>
             </div>
             <div className="justify-self-start md:justify-self-end">
               <div
@@ -105,10 +114,10 @@ export default function CoinsToMinePage() {
                 {index === 0 && !isGameOnly ? (
                   <span className="inline-flex items-center gap-2">
                     <Flame className="h-4 w-4" />
-                    當前最佳挖礦推薦
+                    {t("calculator.bestChoice")}
                   </span>
                 ) : (
-                  `Rank ${index + 1}`
+                  t("coins.rank", { rank: index + 1 })
                 )}
               </div>
               <div className="mt-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/70">

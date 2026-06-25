@@ -26,13 +26,13 @@ export default function AdminLoginPage() {
     setIsSubmitting(true);
     try {
       if (password !== expectedPassword) {
-        setErrorMessage("密碼錯誤");
+        setErrorMessage("Wrong password");
         return;
       }
       setAdminAuthed(true);
       navigate(redirectTo, { replace: true });
     } catch {
-      setErrorMessage("驗證失敗，請重試");
+      setErrorMessage("Authentication failed");
     } finally {
       setIsSubmitting(false);
     }
@@ -42,7 +42,7 @@ export default function AdminLoginPage() {
     <section className="mx-auto w-full max-w-xl">
       <div className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-[0_25px_60px_rgba(2,6,23,0.65)] sm:p-8">
         <h1 className="text-2xl font-semibold text-white">Admin</h1>
-        <p className="mt-1 text-sm text-white/60">輸入密碼後才能管理 system_configs</p>
+        <p className="mt-1 text-sm text-white/60">Enter the password to manage announcement and system settings.</p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <label className="block space-y-2">
@@ -68,7 +68,7 @@ export default function AdminLoginPage() {
             disabled={isSubmitting}
             className="inline-flex h-11 w-full items-center justify-center rounded-2xl bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600 px-4 text-sm font-semibold text-white shadow-[0_20px_50px_rgba(59,130,246,0.35)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
           >
-            {isSubmitting ? "驗證中..." : "登入"}
+            {isSubmitting ? "Checking..." : "Login"}
           </button>
         </form>
       </div>

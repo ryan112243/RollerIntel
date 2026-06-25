@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 
 const options = [
-  { value: "zh-TW", label: "繁體中文" },
   { value: "en", label: "English" },
+  { value: "zh-TW", label: "繁體中文" },
   { value: "es", label: "Español" },
   { value: "pt", label: "Português" },
   { value: "fr", label: "Français" },

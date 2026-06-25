@@ -5,7 +5,8 @@ import { BLOCK_REWARDS } from "@/constants/rewards";
 import type { LeagueName } from "@/constants/leagues";
 import { DEFAULT_WITHDRAW_MINIMUMS } from "@/constants/withdrawMinimums";
 import { fetchCoinGeckoPricesUsd } from "@/services/coinGecko";
-import { getSystemConfig, upsertSystemConfig } from "@/services/systemConfigs";
+import { listSystemConfigs, upsertSystemConfig } from "@/services/systemConfigs";
+import { getVisitsCount, incrementVisits } from "@/services/siteStats";
 import type { PowerUnit } from "@/utils/powerUnits";
 
 export type CoinMapNumber = Record<CoinSymbol, number>;
@@ -20,13 +21,17 @@ interface ConfigState {
   blockTimesSeconds: CoinMapNumber;
   blockRewardsByLeague: RewardsByLeague;
   defaultNetworkPowers: Partial<Record<CoinSymbol, { value: number; unit: PowerUnit }>>;
+  aboutText: string;
+  announcementEn: string;
   tipEnabled: boolean;
   tipQrImageUrls: TipQrImageUrls;
   withdrawMinimums: Partial<Record<CoinSymbol, number>>;
+  visitsCount: number;
   isLoaded: boolean;
   load: () => Promise<void>;
   saveKey: (key: string, value: unknown) => Promise<void>;
   refreshLivePrices: () => Promise<void>;
+  refreshVisits: () => Promise<void>;
 }
 
 const rewardsByLeagueDefault = BLOCK_REWARDS as unknown as RewardsByLeague;
@@ -37,38 +42,30 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
   blockTimesSeconds: { ...DEFAULT_BLOCK_TIMES_SECONDS },
   blockRewardsByLeague: rewardsByLeagueDefault,
   defaultNetworkPowers: {},
+  aboutText: "",
+  announcementEn: "",
   tipEnabled: true,
   tipQrImageUrls: {},
   withdrawMinimums: { ...DEFAULT_WITHDRAW_MINIMUMS },
+  visitsCount: 0,
   isLoaded: false,
   load: async () => {
-    const keys = [
-      "coin_prices_usd",
-      "block_times_seconds",
-      "block_rewards_by_league",
-      "default_network_powers",
-      "tip_enabled",
-      "tip_qr_image_urls",
-      "withdraw_minimums",
-    ];
+    let results: Awaited<ReturnType<typeof listSystemConfigs>> = [];
+    try {
+      results = await listSystemConfigs();
+    } catch {
+      results = [];
+    }
 
-    const results = await Promise.all(
-      keys.map(async (key) => {
-        try {
-          return await getSystemConfig(key);
-        } catch {
-          return null;
-        }
-      }),
-    );
-
-    const byKey = new Map(results.filter(Boolean).map((item) => [item!.key, item!.value]));
+    const byKey = new Map(results.map((item) => [item.key, item.value]));
 
     const coinPricesUsd = (byKey.get("coin_prices_usd") as CoinMapNumber | undefined) ?? get().coinPricesUsd;
     const blockTimesSeconds = (byKey.get("block_times_seconds") as CoinMapNumber | undefined) ?? get().blockTimesSeconds;
     const blockRewardsByLeague = (byKey.get("block_rewards_by_league") as RewardsByLeague | undefined) ?? get().blockRewardsByLeague;
     const defaultNetworkPowers =
       (byKey.get("default_network_powers") as ConfigState["defaultNetworkPowers"] | undefined) ?? get().defaultNetworkPowers;
+    const aboutText = (byKey.get("about_text") as string | undefined) ?? get().aboutText;
+    const announcementEn = (byKey.get("announcement_en") as string | undefined) ?? get().announcementEn;
     const tipEnabled = (byKey.get("tip_enabled") as boolean | undefined) ?? get().tipEnabled;
     const tipQrImageUrls = (byKey.get("tip_qr_image_urls") as TipQrImageUrls | undefined) ?? get().tipQrImageUrls;
     const withdrawMinimums =
@@ -79,6 +76,8 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
       blockTimesSeconds,
       blockRewardsByLeague,
       defaultNetworkPowers,
+      aboutText,
+      announcementEn,
       tipEnabled,
       tipQrImageUrls,
       withdrawMinimums,
@@ -98,5 +97,19 @@ export const useConfigStore = create<ConfigState>((set, get) => ({
     next.RST = 0;
     next.HMT = 0;
     set({ coinPricesUsd: next, coinPricesUpdatedAt: new Date().toISOString() });
+  },
+  refreshVisits: async () => {
+    try {
+      await incrementVisits();
+    } catch {
+      // keep UI silent if RPC is unavailable
+    }
+
+    try {
+      const visitsCount = await getVisitsCount();
+      set({ visitsCount });
+    } catch {
+      return;
+    }
   },
 }));

@@ -19,6 +19,7 @@ export interface CoinCalculationInput {
     value: number;
     unit: PowerUnit;
   };
+  allocationPercents?: Partial<Record<CoinSymbol, number>>;
   networkPowers: Partial<Record<CoinSymbol, CoinNetworkPowerInput>>;
   blockRewards?: Partial<Record<CoinSymbol, number>>;
   blockTimes?: Partial<Record<CoinSymbol, CoinBlockTimeInput>>;
@@ -28,6 +29,7 @@ export interface CoinCalculationInput {
 
 export interface CoinEarningRow {
   coin: CoinSymbol;
+  allocatedPowerHs: number;
   sharePercent: number;
   perBlock: number;
   perHour: number;
@@ -93,12 +95,14 @@ export function resolveNetworkPowerHs(coin: CoinSymbol, input: CoinCalculationIn
 
 export function calculateForCoin(input: CoinCalculationInput, coin: CoinSymbol): CoinEarningRow {
   const userPowerHs = toHashPerSecond(input.userPower.value, input.userPower.unit);
+  const allocationPercent = Math.max(0, input.allocationPercents?.[coin] ?? 0);
+  const allocatedPowerHs = userPowerHs * (allocationPercent / 100);
   const networkPowerHs = resolveNetworkPowerHs(coin, input);
   const blockReward = resolveBlockReward(input.league, coin, input);
   const blockTimeSeconds = resolveBlockTimeSeconds(coin, input);
 
-  const perBlock = networkPowerHs > 0 ? (userPowerHs / networkPowerHs) * blockReward : 0;
-  const sharePercent = networkPowerHs > 0 ? (userPowerHs / networkPowerHs) * 100 : 0;
+  const perBlock = networkPowerHs > 0 ? (allocatedPowerHs / networkPowerHs) * blockReward : 0;
+  const sharePercent = networkPowerHs > 0 ? (allocatedPowerHs / networkPowerHs) * 100 : 0;
   const perSecond = blockTimeSeconds > 0 ? perBlock / blockTimeSeconds : 0;
   const perHour = perSecond * 3600;
   const perDay = perSecond * 86400;
@@ -111,6 +115,7 @@ export function calculateForCoin(input: CoinCalculationInput, coin: CoinSymbol):
 
   return {
     coin,
+    allocatedPowerHs,
     sharePercent,
     perBlock,
     perHour,

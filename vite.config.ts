@@ -4,6 +4,11 @@ import tsconfigPaths from "vite-tsconfig-paths";
 
 // https://vite.dev/config/
 export default defineConfig({
+  server: {
+    host: true,
+    port: 4173,
+    strictPort: true,
+  },
   build: {
     sourcemap: 'hidden',
   },

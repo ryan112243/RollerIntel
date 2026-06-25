@@ -13,19 +13,41 @@ const COINGECKO_IDS: Partial<Record<CoinSymbol, string>> = {
   USDT: "tether",
 };
 
+let lastFetchFailedAt = 0;
+
 export async function fetchCoinGeckoPricesUsd(coins: CoinSymbol[]) {
   const ids = coins.map((coin) => COINGECKO_IDS[coin]).filter(Boolean) as string[];
   if (ids.length === 0) {
     return {};
   }
 
-  const url = `https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(ids.join(","))}&vs_currencies=usd`;
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`coingecko_error_${response.status}`);
+  if (Date.now() - lastFetchFailedAt < 10 * 60 * 1000) {
+    return {};
   }
 
-  const json = (await response.json()) as Record<string, { usd?: number }>;
+  const rawUrl = `https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(ids.join(","))}&vs_currencies=usd`;
+  const proxiedUrls = [
+    `https://corsproxy.io/?${encodeURIComponent(rawUrl)}`,
+  ];
+
+  let json: Record<string, { usd?: number }> | null = null;
+  for (const url of proxiedUrls) {
+    try {
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) {
+        continue;
+      }
+      json = (await response.json()) as Record<string, { usd?: number }>;
+      break;
+    } catch {
+      continue;
+    }
+  }
+
+  if (!json) {
+    lastFetchFailedAt = Date.now();
+    return {};
+  }
 
   const result: Partial<Record<CoinSymbol, number>> = {};
   for (const coin of coins) {
@@ -39,4 +61,3 @@ export async function fetchCoinGeckoPricesUsd(coins: CoinSymbol[]) {
 
   return result;
 }
-
